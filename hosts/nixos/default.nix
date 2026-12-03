@@ -51,8 +51,11 @@
       xdg.configFile."vdirsyncer/config".source =
         config.lib.file.mkOutOfStoreSymlink osConfig.age.secrets.vdirsyncer-config.path;
       # The timer doesn't get the login PATH, and password.fetch runs `pass`.
+      # Never prompt: a pinentry nobody can answer (behind hyprlock on autologin hosts) blocks
+      # all other gpg use; sync just skips until the agent is unlocked.
       systemd.user.services.vdirsyncer.Service.Environment = [
         "PATH=${lib.makeBinPath [ pkgs.pass ]}"
+        "PASSWORD_STORE_GPG_OPTS=--pinentry-mode=cancel"
       ];
       # sync refuses to run until discover has; `yes` answers its create-local-collection prompt.
       systemd.user.services.vdirsyncer.Service.ExecStartPre =
