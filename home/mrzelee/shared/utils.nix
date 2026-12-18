@@ -28,7 +28,7 @@ in
       netcat
       wget
       curl
-      teleport_17
+      teleport_18
 
       # Misc
       newsboat

@@ -244,9 +244,9 @@ in
   # Answer for htpc.local on the LAN (mDNS).
   services.avahi = {
     enable = true;
-    publish = {
-      enable = true;
-      addresses = true;
+    settings.publish = {
+      disable-publishing = false;
+      publish-addresses = true;
     };
   };
 
@@ -308,7 +308,6 @@ in
   # Quiet boot: no kernel/systemd text on the TV, and no blinking cursor
   # on the console that flashes between Kodi and Moonlight.
   boot.consoleLogLevel = 0;
-  boot.initrd.verbose = false;
   boot.kernelParams = [
     "quiet"
     "udev.log_level=3"

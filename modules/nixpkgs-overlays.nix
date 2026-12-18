@@ -2,22 +2,13 @@
 
 {
   nixpkgs = {
-    config = {
-      allowUnfree = true;
-      # pnpm 10.29.2 is the build-time package manager for most Electron/Node
-      # apps in 26.05 (signal, vesktop, mpv, teleport, prettier, ...); flagged
-      # insecure but never present in or run by the resulting apps.
-      permittedInsecurePackages = [ "pnpm-10.29.2" ];
-    };
+    config.allowUnfree = true;
     overlays = [
       inputs.nur.overlays.default
       (final: prev: {
         unstable = import inputs.nixpkgs-unstable {
           inherit (prev.stdenv.hostPlatform) system;
-          config = {
-            allowUnfree = true;
-            permittedInsecurePackages = [ "pnpm-10.29.2" ];
-          };
+          config.allowUnfree = true;
         };
         master = import inputs.nixpkgs-master {
           inherit (prev.stdenv.hostPlatform) system;

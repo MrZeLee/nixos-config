@@ -16,7 +16,7 @@
       unstable.opencode
 
       # Media
-      master.spotify-player
+      spotify-player
 
       # ios
       usbmuxd

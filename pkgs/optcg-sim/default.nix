@@ -10,14 +10,14 @@
 
 stdenv.mkDerivation rec {
   pname = "optcg-sim";
-  version = "1.43a";
+  version = "1.30d";
 
-  # Upstream only publishes to Google Drive; the file id changes with every
-  # release, so bumping the version means re-copying the link from
-  # https://optcgsim.com.
+  # Dropbox mirror from https://optcgsim.com: it lags behind the Google Drive
+  # release, but Drive keeps hitting its download quota (and the file id
+  # changes every release).
   src = fetchzip {
-    url = "https://drive.usercontent.google.com/download?id=1y4B_4Njq4xNHY02fda8kqxb7CDd7YvZ2&export=download&confirm=t";
-    hash = "sha256-IDBAKASRSBscK9Vexg+DPDwzt7BcXZS1ht+BazooL3U=";
+    url = "https://www.dropbox.com/scl/fi/zp0xrzkw555584s2b4kq0/1.30d_Linux.zip?rlkey=rprlvcm4x7pjgqht5a1ia0x8y&st=lm8h1cpo&dl=1";
+    hash = "sha256-oMIiDVmoAFdzFEIC74H4Mb8b3fY4jpigQnu3U/uOVFA=";
     extension = "zip";
     stripRoot = true;
   };

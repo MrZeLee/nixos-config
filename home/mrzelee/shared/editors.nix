@@ -71,14 +71,14 @@ in
         ]
       ))
       uv
-      unstable.pipx # 26.05 pipx 1.8.0 fails its test suite
+      pipx
       rustc
       cargo
       nodejs_24
       zulu
       texliveFull
       ## Treesitter
-      unstable.tree-sitter
+      tree-sitter
       gcc # nodejs_22 git
       ## Telescope
       ripgrep

@@ -31,7 +31,7 @@ let
 
   hp = haskell.packages.ghc96.override {
     overrides =
-      self: _:
+      self: super:
       let
         fork = name: src: dontCheck (self.callCabal2nix name src { });
         forkSub = name: src: dontCheck (self.callCabal2nixWithOptions name src "--subpath ${name}" { });
@@ -119,6 +119,17 @@ let
         data-default-instances-dlist = pin "data-default-instances-dlist" "0.0.1";
         data-default-instances-old-locale = pin "data-default-instances-old-locale" "0.0.1";
         network = pin "network" "3.1.4.0";
+        # 26.05 versions: newer recv needs network >= 3.2.9, newer x509/http-client-tls crypton >= 1.1,
+        # simplexmq wants wai-app-static < 3.2
+        recv = pin "recv" "0.1.1";
+        crypton-x509 = pin "crypton-x509" "1.7.7";
+        crypton-x509-store = pin "crypton-x509-store" "1.6.14";
+        crypton-x509-validation = pin "crypton-x509-validation" "1.6.14";
+        crypton-x509-system = pin "crypton-x509-system" "1.6.8";
+        http-client-tls = pin "http-client-tls" "0.3.6.4";
+        wai-app-static = pin "wai-app-static" "3.1.9.1";
+        # its test suite pulls hspec-golden, which needs optparse-applicative >= 0.18
+        http-types = dontCheck super.http-types;
         time-manager = pin "time-manager" "0.0.1";
         auto-update = pin "auto-update" "0.1.6";
         fast-logger = pin "fast-logger" "3.2.2";

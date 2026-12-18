@@ -4,9 +4,7 @@ _: {
 
     consoleLogLevel = 0;
     initrd = {
-      verbose = false;
       kernelModules = [ "i915" ];
-      systemd.enable = true;
     };
     plymouth.enable = true;
     loader = {

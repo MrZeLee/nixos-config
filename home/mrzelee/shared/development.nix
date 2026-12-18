@@ -24,7 +24,7 @@ in
       lua51Packages.lua
       lua51Packages.luarocks
       julia-bin
-      unstable.pipx # 26.05 pipx 1.8.0 fails its test suite
+      pipx
       rustc
       nodejs_24
       zulu
@@ -89,14 +89,14 @@ in
       gnuplot
       graphviz
       texliveFull
-      unstable.tuxedo
+      tuxedo
 
       # Automations
       chromedriver
 
       #Databases
       (wrapGL pgadmin4-desktopmode)
-      unstable.lazysql
+      lazysql
 
       #Testing
       (wrapGL postman)
