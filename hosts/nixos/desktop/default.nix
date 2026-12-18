@@ -18,14 +18,14 @@ let
       do)
         # a crashed stream can leave the output behind -- reuse it
         ${hyprctl} output create headless stream || true
-        ${hyprctl} keyword monitor \
-          "stream,''${SUNSHINE_CLIENT_WIDTH}x''${SUNSHINE_CLIENT_HEIGHT}@''${SUNSHINE_CLIENT_FPS},auto,1"
+        mode="''${SUNSHINE_CLIENT_WIDTH}x''${SUNSHINE_CLIENT_HEIGHT}@''${SUNSHINE_CLIENT_FPS}"
+        ${hyprctl} eval "hl.monitor({ output = 'stream', mode = '$mode', position = 'auto', scale = 1 })"
         # so apps launched during the stream open on it
-        ${hyprctl} dispatch focusmonitor stream
+        ${hyprctl} dispatch "hl.dsp.focus({ monitor = 'stream' })"
         ;;
       undo)
         real=$(${hyprctl} monitors -j | ${jq} -r 'first(.[] | select(.name != "stream")).name')
-        ${hyprctl} dispatch focusmonitor "$real"
+        ${hyprctl} dispatch "hl.dsp.focus({ monitor = '$real' })"
         ${hyprctl} output remove stream
         ;;
     esac

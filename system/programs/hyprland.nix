@@ -17,7 +17,7 @@
   programs.hyprlock = {
     enable = true;
   };
-  # hyprlock turns on the hypridle user service, but hyprland.conf already
+  # hyprlock turns on the hypridle user service, but hyprland.lua already
   # exec-once's hypridle; the service's PATH lacks bash so its scripts fail.
   services.hypridle.enable = lib.mkForce false;
 

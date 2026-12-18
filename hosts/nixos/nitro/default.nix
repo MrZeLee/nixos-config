@@ -48,7 +48,7 @@
   # plasma6 and system/services/sddm.nix both set the same kdePackages.sddm
   services.displayManager.sddm.package = lib.mkForce pkgs.kdePackages.sddm;
   # Shared qt.nix exports qt5ct/adwaita-dark globally, which breaks Plasma;
-  # hyprland.conf already sets QT_QPA_PLATFORMTHEME for the Hyprland session.
+  # hyprland.lua already sets QT_QPA_PLATFORMTHEME for the Hyprland session.
   # Keep qt.enable: it provides QML2_IMPORT_PATH/QT_PLUGIN_PATH, without which
   # plasmashell can't load the desktop/panel and the session stays black.
   qt.platformTheme = lib.mkForce null;
