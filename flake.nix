@@ -50,6 +50,12 @@
       url = "github:cachix/git-hooks.nix";
       inputs.nixpkgs.follows = "nixpkgs";
     };
+
+    # release branch must match nixpkgs' or evaluation fails
+    system-manager = {
+      url = "github:numtide/system-manager/release-26.11";
+      inputs.nixpkgs.follows = "nixpkgs";
+    };
   };
 
   outputs =
@@ -146,7 +152,7 @@
         darwinConfigurations
         ;
 
-      # Standalone home-manager configurations (for non-NixOS Linux like Debian/Pop!_OS)
+      # Standalone home-manager and system-manager configurations (for non-NixOS Linux like Debian/Pop!_OS)
       inherit
         (
           (import ./hosts {
@@ -156,6 +162,7 @@
           })
         )
         homeConfigurations
+        systemConfigs
         ;
 
       packages = import ./pkgs { inherit inputs; };

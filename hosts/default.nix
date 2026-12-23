@@ -116,4 +116,9 @@ in
   darwinConfigurations = mkDarwinSystem "mrzelee-mbpro" [ ];
 
   homeConfigurations = mkHomeConfiguration "jmoura" [ ];
+
+  # root-owned config home-manager can't reach on the same Pop!_OS machine
+  systemConfigs.jmoura = inputs.system-manager.lib.makeSystemConfig {
+    modules = [ ./system-manager/jmoura ];
+  };
 }

@@ -61,10 +61,11 @@ in
     # XDG portal for screen sharing
     xdg-desktop-portal-hyprland
     xdg-desktop-portal-gtk
-
-    # Polkit agent (for GUI privilege escalation)
-    polkit_gnome
   ];
+
+  # Polkit agent (for GUI privilege escalation, e.g. KeePassXC Quick Unlock).
+  # Needs the helper wrapper from hosts/system-manager/jmoura to authenticate.
+  services.polkit-gnome.enable = true;
 
   # Set Hyprland-related environment variables
   home.sessionVariables = {
